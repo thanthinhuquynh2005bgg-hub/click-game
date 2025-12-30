@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Box Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+    #box {
+      width: 80px;
+      height: 80px;
+      background-color: #4CAF50;
+      position: absolute;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Click the Box 遊戲</h2>
+<p>分數：<span id="score">0</span></p>
+<button onclick="startGame()">開始遊戲</button>
+
+<div id="box" onclick="hitBox()"></div>
+
+<script>
+  let score = 0;
+
+  function startGame() {
+    score = 0;
+    document.getElementById("score").innerText = score;
+    moveBox();
+  }
+
+  function moveBox() {
+    const box = document.getElementById("box");
+    box.style.display = "block";
+    box.style.top = Math.random() * 300 + "px";
+    box.style.left = Math.random() * 300 + "px";
+  }
+
+  function hitBox() {
+    score++;
+    document.getElementById("score").innerText = score;
+    moveBox();
+  }
+</script>
+
+</body>
+</html>
